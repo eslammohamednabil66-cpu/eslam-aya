@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إسلام وآية</title>
+<meta name="claude:search" content="A romantic Arabic gift page. A password opens a typed love letter, a time-together counter, dated memories, photo slots and a closing note, in rose pink with floating hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0620;--card:#6b0f38;--ink:#fff0f5;--rose:#ff4f8b;--gold:#ffd3a1;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 0,#8d1248,var(--bg) 70%) fixed var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;text-align:center;line-height:2}
+main{max-width:30rem;margin:auto;padding:1.5rem}
+h1{font:700 3.4rem 'Aref Ruqaa',serif;color:var(--gold);margin:1.5rem 0 1rem}
+h2{font:700 2rem 'Aref Ruqaa',serif;color:var(--gold)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid #ff4f8b66;border-radius:1.5rem;padding:1.4rem;margin:1rem 0;box-shadow:0 10px 28px #14000a80}
+#typed{min-height:14rem;font-size:1.15rem;line-height:2.3}
+input,button{font:700 1rem Cairo,Tahoma,sans-serif;padding:.75rem 1.8rem;border-radius:2rem;border:2px solid var(--rose);margin:.4rem;background:#2a0417;color:var(--ink);max-width:80%;text-align:center}
+button{background:var(--rose);color:#2a0417;cursor:pointer}
+small{color:var(--gold);font-size:.95rem}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}#count span{background:#2a0417;border-radius:1rem;padding:.4rem}#count b{display:block;font-size:1.7rem;color:var(--gold)}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;border:3px solid var(--rose);border-radius:12rem 12rem 1rem 1rem;overflow:hidden;margin:1rem 0;background:#2a0417}
+.ph img{width:100%;height:100%;object-fit:cover}
+.h{position:fixed;bottom:-2rem;pointer-events:none;animation:up 7s linear forwards}
+@keyframes up{to{transform:translateY(-110vh)}}
+@media(prefers-reduced-motion:reduce){.h{display:none}}
+video{width:100%;border-radius:1rem;background:#2a0417;min-height:12rem}
+#player{display:none;position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#1d0310;border:1px solid #ff4f8b66;border-radius:1.5rem;padding:.6rem;gap:.8rem;align-items:center}
+#disc{width:5rem;height:5rem;flex:none;border-radius:50%;background:repeating-radial-gradient(#000 0 2px,#222 3px 4px);display:grid;place-items:center;animation:spin 4s linear infinite paused}
+#disc.on{animation-play-state:running}
+#disc img,#disc i{width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover;background:var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ctl{flex:1;min-width:0;line-height:1.6}#seek{width:100%;max-width:100%;margin:0;padding:0;border:0;accent-color:var(--rose);direction:ltr}
+.ctl button{padding:0 .8rem;margin:0 .15rem}
+</style>
+</head>
+<body>
+<main>
+<h1>إسلام وآية</h1>
+<section id="lock" class="on">
+  <p>جاهزة؟ 😉<br>كل اللي بينا هنا 😍</p>
+  <input id="pw" type="password" placeholder="كلمة السر" aria-label="كلمة السر">
+  <button id="open">افتحي 💕</button><p id="err" role="alert"></p>
+</section>
+<section id="letter">
+  <div class="card" id="typed"></div>
+  <button data-go="story">التالي 💖</button>
+</section>
+<section id="story">
+  <h2>بدايتنا</h2>
+  <div class="card"><p id="since"></p><div id="count"></div><p>كل ثانيه بتعدي وانا بنبسط اكتر اننا سوا</p></div>
+  <div id="mem"></div><div id="photos"></div>
+  <div class="card"><p>فيديو بحب اتفرج عليه ❤️</p><video id="vid" controls playsinline preload="metadata"></video></div>
+  <button data-go="end">التالي 💖</button>
+</section>
+<section id="end">
+  <div class="card"><p>بجد بحبك وربنا يخليكي لياا</p><p>انتي اغلي حاجه عندي</p><p>بحبكك</p></div>
+  <button data-go="story">ذكرياتنا 🔁</button>
+</section>
+<div id="player">
+  <div id="disc"><i id="cover"></i></div>
+  <div class="ctl"><div>على حبك</div><input id="seek" type="range" min="0" max="100" value="0" aria-label="تقديم الأغنية"><small id="time" dir="ltr">0:00 / 0:00</small><br>
+  <button id="back" aria-label="ارجع ١٠ ثواني">⏪</button><button id="pp" aria-label="تشغيل أو إيقاف">⏯</button><button id="fwd" aria-label="قدم ١٠ ثواني">⏩</button></div>
+</div>
+<audio id="song" preload="auto"></audio>
+</main>
+<script>
+// ===== عدّل هنا =====
+const PASSWORD="love", START="2026-10-17", SONG="media/song.mp3", COVER="media/cover.jpg", VIDEO="media/video.mp4", PHOTOS=[1,2,3,4,5].map(n=>`media/p${n}.jpg`);
+const MEMORIES=[["يوم ما عرفنا بعض","2026-10-17"],["يوم ما نزلنا اول خروجه سوا يوم منساهوش عمتا","2026-10-25"],["يوم ما قولتلك بحبك","2026-10-27"],["يومها اكتشفت انك بجد بكل حاجه","2026-11-25"]];
+const LETTER="انا عملت الهديه دي علشان عايز اقولك اني بحبك انا بحب كلامنا سوا هزرنا وكل حاجه بينا بحب كلامك ليا بحب كل حاجه فيكي مهما ما اوصفلك انا بحبك قد ايه مش هخلص بس الي اعرفه انك غاليه عندي واني بحبك وعايزين نملاه صورنا بقا ده لينا احنا وبس بحبككك وربنا يخليكي ليا❤️";
+// ====================
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('open').onclick=()=>{
+  if($('pw').value.trim().toLowerCase()!==PASSWORD.toLowerCase()){$('err').textContent='كلمة السر غلط، جربي تاني';return}
+  go('letter');$('player').style.display='flex';
+  a.currentTime=47;a.play().catch(()=>{});
+  const c=Array.from(LETTER);let i=0;
+  const t=setInterval(()=>{$('typed').textContent+=c[i++];if(i>=c.length)clearInterval(t)},45);
+};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('open').click()};
+$('since').textContent='💖 سوا من '+START.split('-').reverse().join('-')+' 💖';
+function tick(){let s=Math.max(0,Math.floor((Date.now()-new Date(START+'T00:00'))/1000));
+  $('count').innerHTML=[["يوم",s/86400],["ساعة",s%86400/3600],["دقيقة",s%3600/60],["ثانية",s%60]].map(([n,v])=>`<span><b>${Math.floor(v)}</b>${n}</span>`).join('')}
+tick();setInterval(tick,1000);
+$('mem').innerHTML=MEMORIES.map(([t,d])=>`<div class="card">❤️ ${t}<br><small>${d.split('-').reverse().join('-')}</small></div>`).join('');
+$('photos').innerHTML=PHOTOS.map((p,i)=>`<div class="ph">${p?`<img src="${p}" alt="صورتنا">`:'صورتنا هنا'}</div>${i?'':'<p>فاكره اليوم ده؟</p>'}`).join('');
+setInterval(()=>{const h=document.createElement('span');h.className='h';h.textContent=Math.random()<.5?'❤️':'💗';h.style.left=Math.random()*95+'%';document.body.append(h);setTimeout(()=>h.remove(),7000)},700);
+const a=$('song'),fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+if(COVER){const im=new Image();im.src=COVER;im.alt='صورة الأغنية';$('cover').replaceWith(im)}
+$('vid').src=VIDEO;a.src=SONG;
+a.addEventListener('loadedmetadata',()=>{a.currentTime=47},{once:true});
+a.onended=()=>{a.currentTime=47;a.play()};
+$('pp').onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();
+$('back').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
+$('fwd').onclick=()=>a.currentTime+=10;
+a.onplay=a.onpause=()=>$('disc').classList.toggle('on',!a.paused);
+a.ontimeupdate=a.onloadedmetadata=()=>{const d=a.duration||0;$('time').textContent=fmt(a.currentTime)+' / '+fmt(d);$('seek').value=d?a.currentTime/d*100:0};
+$('seek').oninput=e=>{if(a.duration)a.currentTime=e.target.value/100*a.duration};
+$('vid').onplay=()=>a.pause();
+</script>
+</body>
+</html>
